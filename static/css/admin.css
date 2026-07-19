@@ -1,0 +1,76 @@
+.em-admin-page{max-width:1400px;margin:0 auto;padding:24px 24px 60px;}
+.em-admin-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;}
+.em-admin-header h1{font-size:1.6rem;font-weight:700;display:flex;align-items:center;gap:10px;margin:0 0 4px;}
+.em-admin-header p{color:var(--text-muted);margin:0;font-size:0.88rem;}
+
+.em-kpi-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px;
+}
+.em-kpi-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:18px 20px;box-shadow:var(--shadow-card);position:relative;overflow:hidden;
+}
+.em-kpi-icon{
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:var(--primary-soft);color:var(--primary);font-size:1.1rem;margin-bottom:10px;
+}
+.em-kpi-label{font-size:0.76rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
+.em-kpi-value{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;margin-top:4px;}
+.em-kpi-sub{font-size:0.76rem;color:#1CA672;font-weight:600;margin-top:4px;}
+.em-kpi-sub.warn{color:var(--discount);}
+.em-kpi-card.accent{background:linear-gradient(135deg,var(--primary-dark),#2A1868);color:#fff;}
+.em-kpi-card.accent .em-kpi-label{color:rgba(255,255,255,0.6);}
+.em-kpi-card.accent .em-kpi-icon{background:rgba(255,255,255,0.12);color:var(--accent);}
+
+.em-admin-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px;}
+@media(max-width:991px){.em-admin-grid{grid-template-columns:1fr;}}
+
+.em-chart-panel{min-height:320px;}
+
+.em-table{width:100%;border-collapse:collapse;font-size:0.84rem;}
+.em-table th{
+  text-align:left;color:var(--text-muted);font-weight:600;font-size:0.72rem;text-transform:uppercase;
+  letter-spacing:0.04em;padding:8px 10px;border-bottom:2px solid var(--border);
+}
+.em-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.em-table tr:last-child td{border-bottom:none;}
+.em-table-wrap{max-height:420px;overflow-y:auto;}
+
+.em-low-stock-panel{margin-bottom:16px;}
+.em-badge-count{
+  background:var(--discount);color:#fff;font-size:0.7rem;font-weight:700;border-radius:100px;
+  padding:2px 9px;margin-left:6px;font-family:'JetBrains Mono',monospace;
+}
+.em-low-stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.em-low-stock-item{
+  display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px;background:#FFF7F2;
+}
+.em-low-stock-item img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#eee;}
+.em-low-stock-item .name{font-size:0.82rem;font-weight:600;}
+.em-low-stock-item .cat{font-size:0.7rem;color:var(--text-muted);}
+.em-low-stock-item .stock{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--discount);font-size:0.85rem;margin-left:auto;}
+
+.em-panel-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+.em-panel-title-row .em-panel-title{margin-bottom:0;}
+.em-inline-search{
+  border:1.5px solid var(--border);border-radius:100px;padding:8px 14px;font-size:0.82rem;width:220px;max-width:100%;
+}
+.em-inline-search:focus{outline:none;border-color:var(--primary);}
+
+.em-inv-thumb{width:34px;height:34px;object-fit:cover;border-radius:6px;background:#eee;vertical-align:middle;margin-right:8px;}
+.em-inv-name{display:flex;align-items:center;font-weight:600;}
+.em-inv-input{
+  width:80px;border:1px solid var(--border);border-radius:6px;padding:5px 7px;font-family:'JetBrains Mono',monospace;
+  font-size:0.8rem;
+}
+.em-inv-input:focus{outline:none;border-color:var(--primary);}
+.em-stock-pill{padding:3px 9px;border-radius:100px;font-size:0.74rem;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.em-stock-ok{background:#E5F7EE;color:#1CA672;}
+.em-stock-low{background:#FFF1E5;color:#E8730A;}
+.em-stock-out{background:#FFE5E9;color:var(--discount);}
+.em-save-btn{
+  background:var(--primary);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:0.78rem;
+  cursor:pointer;font-weight:600;
+}
+.em-save-btn:hover{background:#4a22e0;}

@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}ElectroMart — Power Up Your World{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="em-page">
+
+  <section class="em-hero">
+    <div class="em-hero-text">
+      <span class="em-eyebrow">NEW ENERGY, NEW DEALS</span>
+      <h1>Tech that hits <span class="em-hero-accent">different.</span></h1>
+      <p>100,000+ shoppers daily. Real-time prices, instant discounts, doorstep in hours.</p>
+      <div class="em-hero-cta">
+        <button class="em-btn em-btn-accent" onclick="document.getElementById('flash-sale').scrollIntoView({behavior:'smooth'})">
+          <i class="bi bi-lightning-charge-fill"></i> Shop Flash Sale
+        </button>
+        <button class="em-btn em-btn-ghost" onclick="document.getElementById('productGrid').scrollIntoView({behavior:'smooth'})">
+          Browse All Products
+        </button>
+      </div>
+    </div>
+    <div class="em-hero-visual">
+      <div class="em-hero-orb"></div>
+      <div class="em-hero-chip">
+        <div class="em-chip-row"><i class="bi bi-truck"></i> Delivery in hours</div>
+        <div class="em-chip-row"><i class="bi bi-shield-check"></i> Genuine warranty</div>
+        <div class="em-chip-row"><i class="bi bi-arrow-repeat"></i> 7-day replacement</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HALF / HALF: OFFERS DASHBOARD  |  ADMIN DASHBOARD ===================== -->
+  <div class="em-split-toolbar">
+    <span class="em-split-toolbar-label"><i class="bi bi-layout-split"></i> Dashboard layout</span>
+    <button class="em-layout-btn active" data-layout="split"><i class="bi bi-layout-split"></i> Split</button>
+    <button class="em-layout-btn" data-layout="offers"><i class="bi bi-arrow-bar-left"></i> Offers full</button>
+    <button class="em-layout-btn" data-layout="admin"><i class="bi bi-arrow-bar-right"></i> Admin full</button>
+    <button class="em-layout-btn" data-layout="stacked"><i class="bi bi-layout-text-window-reverse"></i> Stacked</button>
+  </div>
+  <div class="em-split" id="emSplit">
+    <div class="em-split-handle" id="splitHandle"></div>
+
+    <!-- ---------- LEFT HALF: customer offers dashboard + flash sale ---------- -->
+    <section class="em-split-col em-offers-col">
+      <div class="em-split-col-head"><i class="bi bi-stars"></i> Offers Dashboard</div>
+
+      <section id="flash-sale" class="em-flash-strip">
+        <div class="em-flash-left">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <div>
+            <div class="em-flash-title">FLASH SALE</div>
+            <div class="em-flash-sub">Deepest discounts of the day</div>
+          </div>
+        </div>
+        <div class="em-flash-timer" id="flashTimer">
+          <div class="em-timer-box"><span id="tHours">00</span><small>HRS</small></div>
+          <div class="em-timer-box"><span id="tMinutes">00</span><small>MIN</small></div>
+          <div class="em-timer-box"><span id="tSeconds">00</span><small>SEC</small></div>
+        </div>
+      </section>
+      <div class="em-scroll-row em-scroll-row-sm" id="flashSaleRow"></div>
+
+      <div class="em-section-head" style="margin-top:6px;">
+        <h2 style="font-size:1.02rem;"><i class="bi bi-graph-up-arrow"></i> Trending Now</h2>
+      </div>
+      <div class="em-scroll-row em-scroll-row-sm" id="trendingRow"></div>
+
+      <div class="em-panel em-deals-panel">
+        <div class="em-panel-title"><i class="bi bi-tags-fill"></i> Today's Deals</div>
+        <ul class="em-deal-list">
+          <li><i class="bi bi-check-circle-fill"></i> Buy 2+ of any item → extra 3% off</li>
+          <li><i class="bi bi-check-circle-fill"></i> Buy 5+ of any item → extra 7% off</li>
+          <li><i class="bi bi-check-circle-fill"></i> Buy 10+ of any item → extra 12% off</li>
+        </ul>
+      </div>
+
+      <div class="em-panel em-cart-value-panel">
+        <div class="em-panel-title"><i class="bi bi-wallet2"></i> Cart-Value Discounts</div>
+        <div class="em-progress-track" id="cartValueTrack">
+          <div class="em-progress-fill" id="cartValueFill"></div>
+        </div>
+        <ul class="em-tier-list" id="cartTierList"></ul>
+      </div>
+
+      <div class="em-panel em-coupon-panel">
+        <div class="em-panel-title"><i class="bi bi-ticket-perforated-fill"></i> Coupon Code</div>
+        <div class="em-coupon-input">
+          <input type="text" id="couponInput" placeholder="ENTER CODE">
+          <button id="applyCouponBtn" class="em-btn em-btn-primary em-btn-sm">Apply</button>
+        </div>
+        <div class="em-coupon-list" id="couponSuggestions"></div>
+        <div class="em-coupon-msg" id="couponMsg"></div>
+      </div>
+
+      <div class="em-panel em-cart-panel">
+        <div class="em-panel-title"><i class="bi bi-cart3"></i> Live Cart Summary</div>
+        <div id="cartItems" class="em-cart-items">
+          <div class="em-cart-empty">Your cart is empty. Add products to see live savings.</div>
+        </div>
+
+        <div class="em-savings-box" id="savingsBox" style="display:none;">
+          <div class="em-savings-row"><span>MRP Total</span><span id="sumMrp" class="em-mono">₹0</span></div>
+          <div class="em-savings-row em-savings-green"><span>Product Discount</span><span id="sumProductDiscount" class="em-mono">-₹0</span></div>
+          <div class="em-savings-row em-savings-green"><span>Quantity Discount</span><span id="sumQtyDiscount" class="em-mono">-₹0</span></div>
+          <div class="em-savings-row em-savings-green"><span>Cart / Coupon Discount</span><span id="sumCartDiscount" class="em-mono">-₹0</span></div>
+          <hr>
+          <div class="em-savings-row em-savings-total"><span>You Pay</span><span id="sumPayable" class="em-mono">₹0</span></div>
+          <div class="em-savings-total-saved">You saved <span id="sumTotalSaved" class="em-mono">₹0</span> 🎉</div>
+        </div>
+
+        <button class="em-btn em-btn-accent em-checkout-btn" id="checkoutBtn" disabled>
+          <i class="bi bi-lightning-charge-fill"></i> Checkout Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- RIGHT HALF: admin dashboard ---------- -->
+    <section class="em-split-col em-admin-col">
+      <div class="em-split-col-head"><i class="bi bi-speedometer2"></i> Admin Dashboard</div>
+
+      <div class="em-kpi-grid em-kpi-grid-compact" id="kpiGrid"></div>
+
+      <div class="em-admin-grid em-admin-grid-compact">
+        <div class="em-panel em-chart-panel em-chart-panel-sm">
+          <div class="em-panel-title"><i class="bi bi-graph-up"></i> Revenue &amp; Profit</div>
+          <canvas id="salesChart" height="90"></canvas>
+        </div>
+        <div class="em-panel em-chart-panel em-chart-panel-sm">
+          <div class="em-panel-title"><i class="bi bi-people-fill"></i> Footfall</div>
+          <canvas id="footfallChart" height="90"></canvas>
+        </div>
+      </div>
+
+      <div class="em-admin-grid em-admin-grid-compact">
+        <div class="em-panel em-chart-panel em-chart-panel-sm">
+          <div class="em-panel-title"><i class="bi bi-pie-chart-fill"></i> Revenue by Category</div>
+          <canvas id="categoryChart" height="110"></canvas>
+        </div>
+        <div class="em-panel em-chart-panel em-chart-panel-sm">
+          <div class="em-panel-title"><i class="bi bi-trophy-fill"></i> Top Selling Products</div>
+          <table class="em-table" id="topProductsTable">
+            <thead><tr><th>Product</th><th>Cat.</th><th>Units</th><th>Revenue</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="em-panel em-low-stock-panel">
+        <div class="em-panel-title"><i class="bi bi-exclamation-triangle-fill"></i> Low Stock Alerts <span class="em-badge-count" id="lowStockCount">0</span></div>
+        <div class="em-low-stock-grid" id="lowStockGrid"></div>
+      </div>
+
+      <div class="em-panel em-inventory-panel">
+        <div class="em-panel-title-row">
+          <div class="em-panel-title"><i class="bi bi-boxes"></i> Inventory Management</div>
+          <input type="text" id="inventorySearch" class="em-inline-search" placeholder="Search product…">
+        </div>
+        <div class="em-table-wrap em-table-wrap-sm">
+          <table class="em-table" id="inventoryTable">
+            <thead>
+              <tr>
+                <th>Product</th><th>Cat.</th><th>MRP</th><th>Price</th>
+                <th>Disc %</th><th>Stock</th><th>Rating</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== FULL WIDTH: browse all products ===================== -->
+  <section class="em-catalog" id="productGrid">
+    <div class="em-section-head em-filters-head">
+      <h2><i class="bi bi-grid-fill"></i> All Products</h2>
+      <div class="em-filters">
+        <select id="categoryFilter" class="em-select">
+          <option value="All">All Categories</option>
+          {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+        <select id="sortFilter" class="em-select">
+          <option value="relevance">Relevance</option>
+          <option value="price_low">Price: Low to High</option>
+          <option value="price_high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Highest Discount</option>
+        </select>
+        <label class="em-check">
+          <input type="checkbox" id="inStockOnly"> In stock only
+        </label>
+      </div>
+    </div>
+    <p class="em-hint-text"><i class="bi bi-cursor-fill"></i> Tip: click any product card to see every offer that applies to it.</p>
+    <div class="em-product-grid" id="productGrid-inner"></div>
+    <div class="em-empty-state d-none" id="emptyState">
+      <i class="bi bi-search"></i>
+      <p>No products match your filters. Try clearing search or filters.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Cart offcanvas for mobile -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="bi bi-cart3"></i> Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body" id="mobileCartBody"></div>
+</div>
+
+<!-- Product "all offers" modal -->
+<div class="em-modal-overlay" id="offersModalOverlay">
+  <div class="em-modal" id="offersModal">
+    <button class="em-modal-close" id="offersModalClose" aria-label="Close">&times;</button>
+    <div id="offersModalBody"></div>
+  </div>
+</div>
+
+<!-- Balloon celebration layer (for discounted-product clicks) -->
+<div class="em-balloon-layer" id="balloonLayer"></div>
+
+<!-- Cracker / firework celebration layer (for add-to-cart & checkout) -->
+<div class="em-cracker-layer" id="crackerLayer"></div>
+
+<!-- Order success modal -->
+<div class="em-toast" id="orderToast"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.EM_CONFIG = { flashSaleEnd: "{{ flash_end }}" };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

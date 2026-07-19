@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}ElectroMart — Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="em-admin-page">
+
+  <div class="em-admin-header">
+    <div>
+      <h1><i class="bi bi-speedometer2"></i> Business Dashboard</h1>
+      <p>Live inventory, sales and footfall for ElectroMart</p>
+    </div>
+    <a href="/" class="em-btn em-btn-ghost"><i class="bi bi-shop"></i> View Storefront</a>
+  </div>
+
+  <div class="em-kpi-grid" id="kpiGrid">
+    <!-- KPI cards injected by admin.js -->
+  </div>
+
+  <div class="em-admin-grid">
+    <div class="em-panel em-chart-panel">
+      <div class="em-panel-title"><i class="bi bi-graph-up"></i> Revenue &amp; Profit (Last 30 Days)</div>
+      <canvas id="salesChart" height="110"></canvas>
+    </div>
+    <div class="em-panel em-chart-panel">
+      <div class="em-panel-title"><i class="bi bi-people-fill"></i> Customer Footfall (Last 30 Days)</div>
+      <canvas id="footfallChart" height="110"></canvas>
+    </div>
+  </div>
+
+  <div class="em-admin-grid">
+    <div class="em-panel em-chart-panel">
+      <div class="em-panel-title"><i class="bi bi-pie-chart-fill"></i> Revenue by Category</div>
+      <canvas id="categoryChart" height="140"></canvas>
+    </div>
+    <div class="em-panel em-chart-panel">
+      <div class="em-panel-title"><i class="bi bi-trophy-fill"></i> Top Selling Products</div>
+      <table class="em-table" id="topProductsTable">
+        <thead><tr><th>Product</th><th>Category</th><th>Units</th><th>Revenue</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="em-panel em-low-stock-panel">
+    <div class="em-panel-title"><i class="bi bi-exclamation-triangle-fill"></i> Low Stock Alerts <span class="em-badge-count" id="lowStockCount">0</span></div>
+    <div class="em-low-stock-grid" id="lowStockGrid"></div>
+  </div>
+
+  <div class="em-panel em-inventory-panel">
+    <div class="em-panel-title-row">
+      <div class="em-panel-title"><i class="bi bi-boxes"></i> Inventory Management</div>
+      <input type="text" id="inventorySearch" class="em-inline-search" placeholder="Search product…">
+    </div>
+    <div class="em-table-wrap">
+      <table class="em-table" id="inventoryTable">
+        <thead>
+          <tr>
+            <th>Product</th><th>Category</th><th>MRP</th><th>Offer Price</th>
+            <th>Discount %</th><th>Stock</th><th>Rating</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="em-toast" id="adminToast"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
