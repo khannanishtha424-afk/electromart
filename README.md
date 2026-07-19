@@ -1,4 +1,5 @@
 # ⚡ ElectroMart
+LIVE APP - https://electromart-2-pmx8.onrender.com/#flash-sale
 
 A fast, lightweight electronics retail storefront — built like a real e-commerce
 platform (Myntra / Zepto / Apple Store / Reliance Digital / Croma energy), not a
